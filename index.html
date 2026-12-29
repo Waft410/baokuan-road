@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f3ecdc" />
+<meta name="description" content="《爆款之路》：一款竖版闯关的营销人成长游戏。每个岔路口左右选路，答对营销题，用创意、数据、洞察、渠道四维属性打爆你的敌人。" />
+<title>爆款之路 · THE ROAD TO VIRAL</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23f3ecdc'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="shell">
+
+  <!-- ══════════ 左栏 ══════════ -->
+  <aside class="rail rail-left">
+    <a class="brand" href="#top" aria-label="爆款之路 首页">
+      <span class="brand-mark">爆</span>
+      <span class="brand-txt"><b>爆款之路</b><i>THE ROAD TO VIRAL</i></span>
+    </a>
+
+    <div class="rail-card rail-intro">
+      <span class="kicker">MARKETING ROGUELITE</span>
+      <h2>一条竖着的<br/>增长之路</h2>
+      <p>你是刚入职的营销新人。沿着这条竖版路线往上爬，在岔路口做出选择，用营销知识打穿 12 层，坐上 CMO 的位置。</p>
+      <a class="tiny-link" href="#guide">怎么玩 ↓</a>
+    </div>
+
+    <div class="rail-card rail-hud" id="rail-hud">
+      <div class="rail-card-head">
+        <span class="kicker">我的作战面板</span>
+        <span class="live-dot" id="rail-phase">待出发</span>
+      </div>
+      <div class="id-card">
+        <div class="id-avatar" id="rail-avatar">🧑‍💻</div>
+        <div class="id-info">
+          <b id="rail-name">阿爆</b>
+          <span id="rail-title">实习生</span>
+          <div class="id-hp"><i id="rail-hpbar"></i></div>
+          <small id="rail-hptext">——</small>
+        </div>
+      </div>
+      <ul class="stat-list" id="rail-stats"></ul>
+      <div class="quirk-slots" id="rail-quirks"></div>
+    </div>
+
+    <div class="rail-card rail-ladder">
+      <span class="kicker">职级路线</span>
+      <ol class="ladder" id="rail-ladder"></ol>
+    </div>
+
+    <div class="rail-card rail-quote">
+      <div class="quote-head"><span class="kicker">老板语录</span><span class="stamp-mini">第 N 次改稿</span></div>
+      <blockquote id="boss-quote">“这次一定要刷屏。”</blockquote>
+      <button class="tiny-btn" id="quote-next" type="button">换一句</button>
+    </div>
+  </aside>
+
+  <!-- ══════════ 中栏：游戏舞台 ══════════ -->
+  <main class="stage-wrap" id="top">
+    <div class="stage" id="stage">
+
+      <!-- 舞台顶栏 -->
+      <header class="stage-head">
+        <div class="stage-head-l">
+          <span class="floor-badge"><b id="hud-floor">0</b><i>/12</i></span>
+          <span class="chapter-badge" id="hud-chapter">待入职</span>
+        </div>
+        <div class="stage-head-r">
+          <span class="chip chip-money" title="预算（金币）"><span>🪙</span><b id="hud-money">0</b></span>
+          <span class="chip chip-combo" title="连击"><span>🔥</span><b id="hud-combo">×1.0</b></span>
+          <button class="icon-btn" id="btn-help" type="button" aria-label="玩法说明" title="玩法说明">?</button>
+          <button class="icon-btn sound-btn" id="btn-music" type="button" aria-label="背景音乐开关" aria-pressed="false" title="背景音乐">♫<i class="eq" aria-hidden="true"><s></s><s></s><s></s></i></button>
+          <button class="icon-btn" id="btn-sound" type="button" aria-label="音效开关" title="音效">♪</button>
+        </div>
+      </header>
+
+      <div class="stage-body">
+
+        <!-- ① 首页 -->
+        <section class="screen screen-home" id="screen-home">
+          <div class="home-kicker"><span class="tag">2026 春季校招</span><span class="tag tag-red">内推码：BAOKUAN</span></div>
+          <h1 class="home-title">爆款<span class="hl">之</span>路</h1>
+          <p class="home-sub">THE ROAD TO VIRAL</p>
+          <p class="home-desc">从实习生到 CMO，<br/>一条竖着的增长之路。</p>
+
+          <div class="home-cast">
+            <div class="cast-card cast-hero">
+              <span class="cast-emoji">🧑‍💻</span>
+              <span class="cast-name">你 · 阿爆</span>
+              <span class="cast-tag">会算 ROI 的文案</span>
+            </div>
+            <div class="cast-arrow">VS</div>
+            <div class="cast-card cast-foe">
+              <span class="cast-emoji">👾</span>
+              <span class="cast-name">10w+ 魔王</span>
+              <span class="cast-tag">唯流量论者</span>
+            </div>
+          </div>
+
+          <details class="home-rules">
+            <summary>游戏说明 <span>3 步上手</span></summary>
+            <ol class="rule-list">
+              <li><b>选路</b><span>每层左右两个站点，看清楚再踩。</span></li>
+              <li><b>答题</b><span>答对造成伤害、涨属性、叠连击；答错挨打。</span></li>
+              <li><b>变强</b><span>四维属性越高，伤害越离谱。打穿 4 个 Boss 升任 CMO。</span></li>
+            </ol>
+          </details>
+
+          <button class="cta" id="btn-start" type="button">
+            <span class="cta-main">开始爬塔</span>
+            <span class="cta-sub">12 层 · 4 个 Boss · 一局约 8 分钟</span>
+          </button>
+          <div class="home-foot">
+            <span id="home-meta">还没有战绩，今天就从实习生开始。</span>
+            <button class="tiny-btn" id="btn-daily" type="button">今日挑战</button>
+          </div>
+
+          <div class="home-route" aria-hidden="true">
+            <div class="hr-label">这条路 · 12 层</div>
+            <ol class="hr-list">
+              <li><i>🧑‍💻</i><b>校招季</b><span>第 1 章</span></li>
+              <li><i>🕴️</i><b>试用期</b><span>第 2 章</span></li>
+              <li><i>👹</i><b>项目期</b><span>第 3 章</span></li>
+              <li><i>👑</i><b>C 位之战</b><span>第 4 章</span></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ② 地图 -->
+        <section class="screen screen-map" id="screen-map" hidden>
+          <div class="map-tip">
+            <span class="map-tip-main" id="map-tip">向上爬。左右两条路，选一条。</span>
+            <span class="map-progress"><i id="map-progress-bar"></i></span>
+          </div>
+          <div class="map-scroll" id="map-scroll">
+            <div class="map-inner" id="map-inner">
+              <div class="map-lines" id="map-lines"></div>
+              <div class="map-nodes" id="map-nodes"></div>
+            </div>
+          </div>
+          <div class="route-picker" id="route-picker"></div>
+        </section>
+
+        <!-- ③ 战斗 -->
+        <section class="screen screen-battle" id="screen-battle" hidden>
+          <div class="foe-card" id="foe">
+            <div class="fc-head">
+              <div class="fc-id">
+                <div class="fighter-avatar foe-avatar" id="foe-avatar">👾</div>
+                <div class="fc-name-wrap">
+                  <div class="fc-name"><b id="foe-name">流量怪兽</b><span class="lv" id="foe-lv">Lv.1</span></div>
+                  <div class="fc-tag" id="foe-line">“点击就是正义。”</div>
+                </div>
+              </div>
+              <div class="intent-big" id="foe-intent"><span class="ib-label">下一步</span><b>⚔ 12</b></div>
+            </div>
+            <div class="hpbar foe-hp"><i id="foe-hpbar"></i><span id="foe-hptext">60/60</span></div>
+          </div>
+
+          <div class="battle-mid">
+            <div class="quiz-card" id="quiz-card">
+              <div class="quiz-head">
+                <span class="quiz-cat" id="quiz-cat">数据</span>
+                <span class="quiz-count" id="quiz-count">第 1 题</span>
+                <div class="timer" id="timer"><svg viewBox="0 0 36 36"><circle class="timer-bg" cx="18" cy="18" r="15.5"></circle><circle class="timer-fg" id="timer-fg" cx="18" cy="18" r="15.5"></circle></svg><b id="timer-num">18</b></div>
+              </div>
+              <p class="quiz-scene" id="quiz-scene"></p>
+              <h3 class="quiz-q" id="quiz-q"></h3>
+              <div class="answer-grid" id="answer-grid">
+                <button class="answer ans-left" type="button" data-side="0">
+                  <span class="ans-label" id="ans-label-0">A</span>
+                  <span class="ans-text" id="ans-text-0"></span>
+                  <span class="ans-key">1</span>
+                </button>
+                <button class="answer ans-right" type="button" data-side="1">
+                  <span class="ans-label" id="ans-label-1">B</span>
+                  <span class="ans-text" id="ans-text-1"></span>
+                  <span class="ans-key">2</span>
+                </button>
+              </div>
+              <div class="quiz-tools">
+                <button class="tool-btn" id="btn-hint" type="button">💡 提示 <b>5</b> 预算</button>
+                <button class="tool-btn" id="btn-skip" type="button">⏭ 跳过 <b id="skip-left">×2</b></button>
+                <span class="combo-hint" id="combo-hint">答对叠连击，伤害会越来越夸张</span>
+              </div>
+            </div>
+            <div class="feedback" id="feedback" aria-live="polite"></div>
+          </div>
+
+          <div class="battle-log" id="battle-log">
+            <div class="bl-head"><span>战斗日志</span><i id="bl-turn">回合 0</i></div>
+            <div class="bl-list" id="bl-list"></div>
+          </div>
+
+          <div class="growth-strip">
+            <div class="gs-head"><span>成长条</span><span id="gs-combo">连击 ×1.0</span></div>
+            <div class="gs-bars" id="gs-bars"></div>
+            <div class="combo-pips" id="combo-pips"></div>
+          </div>
+
+          <div class="me-card">
+            <div class="fighter me">
+              <div class="fighter-avatar me-avatar" id="me-avatar">🧑‍💻<span class="me-shield" id="me-shield" hidden>🛡 0</span></div>
+              <div class="fighter-meta">
+                <div class="fighter-name"><b id="me-name">阿爆</b><span class="lv" id="me-title">实习生</span></div>
+                <div class="hpbar me-hp"><i id="me-hpbar"></i><span id="me-hptext">100/100</span></div>
+                <div class="me-stats" id="me-stats"></div>
+              </div>
+            </div>
+            <div class="ult-wrap">
+              <button class="ult-btn" id="btn-ult" type="button" disabled>
+                <span class="ult-emoji">🚀</span>
+                <span class="ult-txt"><b>刷屏</b><i>能量 0/100</i></span>
+                <span class="ult-ring" id="ult-ring"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 覆盖层 -->
+      <div class="overlay" id="overlay" hidden>
+        <div class="overlay-card" id="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title"></div>
+      </div>
+      <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <!-- ══════════ 右栏 ══════════ -->
+  <aside class="rail rail-right">
+    <div class="rail-card rail-report">
+      <div class="rail-card-head">
+        <span class="kicker">运营日报</span>
+        <span class="report-date">第 12 周</span>
+      </div>
+      <div class="metric">
+        <span class="metric-name">本局进度</span>
+        <span class="metric-val" id="report-floor">0 / 12</span>
+      </div>
+      <div class="metric">
+        <span class="metric-name">答题正确率</span>
+        <span class="metric-val" id="report-acc">—</span>
+      </div>
+      <div class="metric">
+        <span class="metric-name">最高连击</span>
+        <span class="metric-val" id="report-combo">0</span>
+      </div>
+      <div class="metric">
+        <span class="metric-name">历史最佳</span>
+        <span class="metric-val" id="report-best">第 0 层</span>
+      </div>
+      <div class="metric metric-spark">
+        <span class="metric-name">士气指数</span>
+        <span class="spark" id="report-spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+    </div>
+
+    <div class="rail-card rail-bestiary">
+      <div class="rail-card-head">
+        <span class="kicker">已击败</span>
+        <span id="bestiary-count">0 / 8</span>
+      </div>
+      <div class="bestiary-grid" id="bestiary-grid"></div>
+    </div>
+
+    <div class="rail-card rail-jargon">
+      <span class="kicker">营销黑话生成器</span>
+      <p class="jargon-out" id="jargon-out">全域链路 × 私域沉淀 × 情绪价值</p>
+      <div class="jargon-actions">
+        <button class="tiny-btn" id="btn-jargon" type="button">再来一句</button>
+        <button class="tiny-btn" id="btn-copy" type="button">复制</button>
+      </div>
+      <p class="jargon-trans" id="jargon-trans">翻译：把能免费触达的用户，重新装进一个新的群。</p>
+    </div>
+  </aside>
+</div>
+
+<!-- ══════════ 玩法说明 ══════════ -->
+<section class="section-guide" id="guide">
+  <div class="guide-head">
+    <span class="kicker">HOW TO PLAY</span>
+    <h2>三步，把自己做成爆款</h2>
+    <p>这是一个用营销知识当武器的竖版爬塔游戏。每一层，你都要在左右两路之间做出选择；每一题，都是一次攻击。</p>
+  </div>
+  <div class="guide-grid">
+    <article class="guide-card">
+      <span class="guide-num">01</span>
+      <h3>选一条路</h3>
+      <p>每层左右两条支路，站点的敌人和奖励都不同。有的会送你「爆款潜质」，有的上来就抽你 10 点血。点击站点查看详情，再决定踩哪边。</p>
+      <div class="guide-mini">
+        <span class="mini-node">🔥 流量怪</span><span class="mini-link">／</span><span class="mini-node mini-node-alt">🛒 预算商店</span>
+      </div>
+    </article>
+    <article class="guide-card">
+      <span class="guide-num">02</span>
+      <h3>答一道题</h3>
+      <p>题目是实战场景：预算怎么分、数据怎么读、文案怎么写。答对 → 造成伤害 + 属性 +1 + 能量；答错 → 挨一发，连击清零。18 秒倒计时，超时算错。</p>
+      <div class="guide-mini guide-mini-answers">
+        <span class="mini-ans">A · 先跑小样本</span><span class="mini-ans mini-ans-b">B · 直接全量</span>
+      </div>
+    </article>
+    <article class="guide-card">
+      <span class="guide-num">03</span>
+      <h3>把自己堆成数值怪</h3>
+      <p>创意、数据、洞察、渠道四维属性，分别对应暴击、连击收益、护盾和基础伤害。答对时按属性造成伤害，属性越高，后面每一拳都更重。打穿 4 个 Boss，升任 CMO。</p>
+      <div class="guide-mini guide-mini-stats">
+        <span>🎨 创意</span><span>📊 数据</span><span>🔮 洞察</span><span>📡 渠道</span>
+      </div>
+    </article>
+  </div>
+  <div class="guide-stats-note">
+    <b>小抄：</b>连击 ×5 会触发「爆款」额外伤害；智慧用「🚀 刷屏」一发带走大血条；预算可以买提示、买属性、买命。
+  </div>
+</section>
+
+<footer class="site-foot">
+  <span>爆款之路 · 一个给营销人的小游戏</span>
+  <span>灵感来自爬塔类肉鸽与答题综艺 · 题库 50 题 · 本地存档</span>
+</footer>
+
+<script src="game.js"></script>
+</body>
+</html>
